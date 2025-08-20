@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>TheCurrentSource - Plugged Into Energy News | Comprehensive Energy Information Hub</title>
+    <meta name="title" content="TheCurrentSource - Plugged Into Energy News | Comprehensive Energy Information Hub" />
+    <meta name="description" content="Your comprehensive energy information hub. We gather and organize energy news from across all sectors - renewable energy, policy updates, market developments, and industry innovations. Free weekly newsletter with expert insights." />
+    <meta name="keywords" content="energy news, renewable energy, energy policy, energy markets, clean energy, solar energy, wind energy, energy storage, energy transition, energy newsletter, energy insights, energy analysis" />
+    <meta name="author" content="TheCurrentSource" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://thecurrentsource.net/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thecurrentsource.net/" />
+    <meta property="og:title" content="TheCurrentSource - Plugged Into Energy News" />
+    <meta property="og:description" content="Your comprehensive energy information hub. Get weekly energy news from all sectors delivered to your inbox." />
+    <meta property="og:image" content="https://thecurrentsource.net/og-image.jpg" />
+    <meta property="og:site_name" content="TheCurrentSource" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://thecurrentsource.net/" />
+    <meta property="twitter:title" content="TheCurrentSource - Plugged Into Energy News" />
+    <meta property="twitter:description" content="Your comprehensive energy information hub. Get weekly energy news from all sectors delivered to your inbox." />
+    <meta property="twitter:image" content="https://thecurrentsource.net/og-image.jpg" />
+    <meta property="twitter:creator" content="@thecurrentsource" />
+
+    <!-- Additional Meta Tags -->
+    <meta name="theme-color" content="#0077CC" />
+    <meta name="msapplication-TileColor" content="#0077CC" />
+    <meta name="application-name" content="TheCurrentSource" />
+
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Source+Sans+Pro:wght@400;600&display=swap" as="style" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Source+Sans+Pro:wght@400;600&display=swap" />
+
+    <!-- GA4 + Consent Mode v2: nel <head>, default = denied -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6H43PER7RC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+
+      // Impostazioni di default: niente cookie finché non c'è consenso
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'analytics_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        // essenziali (facoltativi ma consigliati)
+        'functionality_storage': 'granted',
+        'security_storage': 'granted'
+      });
+
+      gtag('js', new Date());
+      // Non inviare page_view automatico prima del consenso
+      gtag('config', 'G-6H43PER7RC', { anonymize_ip: true, send_page_view: false });
+    </script>
+
+    <!-- Bundles dell'app -->
+  <!-- Vite dev: entra dal file sorgente -->
+<script type="module" src="/src/main.jsx"></script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <!-- Cookie banner (accept/reject) -->
+    <div id="cookie-banner" style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;padding:12px;box-shadow:0 -6px 20px rgba(0,0,0,.08);display:none;z-index:9999;">
+      <div style="max-width:900px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+        <div style="font-size:14px;line-height:1.4;">
+          We use cookies for basic site functions and, with your consent, ads/analytics.
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="cc-reject" style="padding:8px 12px;border:1px solid #ddd;background:#f5f5f5;border-radius:8px;cursor:pointer;">Reject non-essential</button>
+          <button id="cc-accept" style="padding:8px 12px;border:0;background:#111;color:#fff;border-radius:8px;cursor:pointer;">Accept all</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = 'consent.v1';
+        function get() { return localStorage.getItem(KEY) || 'unset'; }
+        function set(v){ localStorage.setItem(KEY, v); window.dispatchEvent(new CustomEvent('consentchange',{detail:v})); }
+        function showBanner() { document.getElementById('cookie-banner').style.display = 'block'; }
+        function hideBanner() { document.getElementById('cookie-banner').style.display = 'none'; }
+
+        // Mostra banner se indeciso
+        if (get() === 'unset') showBanner();
+
+        // Dopo accept: aggiorna i consensi e invia il primo page_view
+        function grantAndTrack() {
+          gtag('consent', 'update', {
+            'ad_storage': 'granted',
+            'analytics_storage': 'granted',
+            'ad_user_data': 'granted',
+            'ad_personalization': 'granted'
+          });
+          gtag('event', 'page_view', {
+            page_title: document.title,
+            page_location: location.href,
+            page_path: location.pathname
+          });
+        }
+
+        // Dopo reject: ribadisci denied (esplicito)
+        function denyAll() {
+          gtag('consent', 'update', {
+            'ad_storage': 'denied',
+            'analytics_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+          });
+        }
+
+        // Handler pulsanti
+        document.getElementById('cc-accept').onclick = function(){
+          set('accepted'); hideBanner(); grantAndTrack();
+        };
+        document.getElementById('cc-reject').onclick = function(){
+          set('rejected'); hideBanner(); denyAll();
+        };
+
+        // Se l'utente aveva già accettato
+        if (get() === 'accepted') {
+          grantAndTrack();
+        }
+
+        // Ascolta cambi di consenso dall'app
+        window.addEventListener('consentchange', function(e){
+          if (e.detail === 'accepted') grantAndTrack();
+          if (e.detail === 'rejected') denyAll();
+        });
+      })();
+    </script>
+  </body>
+</html>
